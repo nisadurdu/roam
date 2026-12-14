@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Beyoğlu — ROAM | Digital City Magazine</title>
+  <meta name="description" content="Places to visit, walking routes, exact location details, and Moovit public transit directions across Beyoğlu, Istanbul.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #EDE7DD;      
+      --paper-2: #E6E2D6;     
+      --card: #F4F1EA;        
+
+      --ink: #232528;         
+      --muted: #543F3C;      
+      --line: #C9C4B8;       
+
+      --terra: #9C4A32;       
+      --terra-tint: #D98F70;  
+
+      --espresso: #38210C;
+      --wine: #540831;
+      --indigo: #1D0466;
+
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --font-hand: 'Caveat', cursive;
+
+      --w: 1180px;
+      --gap: 24px;
+      --border: 2px solid var(--ink);
+      --shadow: 8px 8px 0 var(--ink);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .skip-link:focus {
+      position: static;
+      display: inline-block;
+      padding: 10px 16px;
+      background-color: var(--terra);
+      color: var(--card);
+    }
+
+    .container {
+      max-width: var(--w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      background-color: var(--terra);
+      color: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 10px 20px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn.alt {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
+    .pend {
+      display: inline-block;
+      border: 1px dashed var(--terra);
+      color: var(--terra);
+      font-size: 0.875rem; 
+      padding: 2px 8px;
+    }
+
+    .site-header {
+      background-color: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-body);
+      font-size: 0.875rem; 
+      color: var(--muted);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-list > li {
+      position: relative;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus-visible {
+      color: var(--terra);
+    }
+
+    .nav-list a.active {
+      color: var(--terra);
+      border-bottom-color: var(--terra);
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      list-style: none;
+      margin: 0;
+      padding: 6px 0;
+      z-index: 60;
+    }
+
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown {
+      display: block;
+    }
+
+    .dropdown a {
+      display: flex;
+      width: 100%;
+      padding: 8px 16px;
+      border-bottom: 0;
+    }
+
+    .dropdown a:hover {
+      background-color: var(--paper-2);
+      color: var(--terra);
+    }
+
+    .saved-btn {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .page-hero {
+      padding: 60px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      background-color: var(--paper-2);
+    }
+
+    .eyebrow {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin: 0 0 12px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+
+    .hero-lead {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .places-section,
+    .explore-section,
+    .transit-section {
+      padding: 64px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .explore-section {
+      background-color: var(--paper-2);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 32px;
+    }
+
+    .place-card {
+      background-color: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .place-media {
+      position: relative;
+      height: 260px;
+      border-bottom: 2px solid var(--ink);
+      overflow: hidden;
+      background-color: var(--paper-2);
+    }
+
+    .place-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .place-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--ink);
+      color: var(--paper);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+    }
+
+    .place-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .place-body h3 {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .place-body p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 1rem;
+    }
+
+    .location-meta {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 14px 16px;
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 0.9375rem;
+    }
+
+    .location-meta li + li {
+      margin-top: 6px;
+    }
+
+    .place-actions {
+      margin-top: auto;
+    }
+
+    .route-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 6px 16px;
+      background-color: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .routes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .route-card {
+      background-color: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 340px 1fr;
+    }
+
+    .route-card[hidden] {
+      display: none;
+    }
+
+    .route-media {
+      position: relative;
+      border-right: 2px solid var(--ink);
+      background-color: var(--paper);
+    }
+
+    .route-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .route-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .route-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--terra);
+      margin-bottom: 8px;
+    }
+
+    .route-body h3 {
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .route-body > p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .stop-list {
+      margin: 0 0 24px;
+      padding-left: 22px;
+      font-size: 0.95rem;
+    }
+
+    .stop-list li + li {
+      margin-top: 8px;
+    }
+
+    .route-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hand-note {
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      color: var(--espresso);
+      margin-left: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .transit-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .transit-table th,
+    .transit-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .transit-table thead th {
+      background-color: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .transit-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .transit-table a {
+      color: var(--terra);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .transit-table a:hover {
+      text-decoration: underline;
+    }
+
+    .page-next {
+      padding: 32px 0;
+      background-color: var(--paper-2);
+    }
+
+    .page-next-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-link,
+    .next-link {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .back-link:hover,
+    .next-link:hover {
+      color: var(--terra);
+    }
+
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding-top: 48px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 36px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      color: var(--paper);
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--line);
+      max-width: 44ch;
+      margin: 0;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+    }
+
+    .footer-nav a {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--paper);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-nav a:hover,
+    .footer-nav a:focus-visible {
+      color: var(--terra-tint);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--muted);
+      padding: 20px 0 28px;
+    }
+
+    .footer-bottom p {
+      font-family: var(--font-body);
+      font-size: 0.875rem; 
+      color: var(--line);
+      margin: 0;
+    }
+
+    @media (max-width: 899px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .primary-nav {
+        display: none;
+      }
+
+      .primary-nav.is-open {
+        display: block;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--paper);
+        border-bottom: 2px solid var(--ink);
+        padding: 16px 28px;
+      }
+
+      .primary-nav.is-open .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .places-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .route-card {
+        grid-template-columns: 1fr;
+      }
+
+      .route-media {
+        height: 240px;
+        border-right: 0;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .hand-note {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body data-page="explore" data-base="./">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">ROAM</span>
+        <span class="brand-sub">Digital City Magazine</span>
+      </a>
+
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="districts.html">Districts &amp; Street Food <span aria-hidden="true">&#9662;</span></a>
+            <ul class="dropdown">
+              <li><a href="districts.html#district">District stories</a></li>
+              <li><a href="streetfood.html">Street food</a></li>
+            </ul>
+          </li>
+          <li><a href="culture.html">Art &amp; Culture</a></li>
+          <li><a href="event.html">Events</a></li>
+          <li><a href="sounds.html">City Sounds</a></li>
+          <li><a href="explore.html" class="active" aria-current="page">Explore</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn alt saved-btn" id="open-saved">Saved (<span id="saved-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">ISSUE 01 &middot; PLACES, ROUTES &amp; TRANSIT</p>
+        <h1>Explore Beyoğlu</h1>
+        <p class="hero-lead">Must-see landmarks, curated walking routes, exact street locations, and direct Moovit public transit directions to get you there.</p>
+        <div class="hero-actions">
+          <a href="#places" class="btn">Places to visit</a>
+          <a href="#routes" class="btn alt">Walking routes</a>
+          <a href="#transit-guide" class="btn alt">Moovit transit guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="places" class="places-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Places to Visit &amp; Locations</h2>
+            <p class="section-sub">Key stops across Beyoğlu with neighborhood coordinates, nearest stations, and live Moovit routing.</p>
+          </div>
+        </div>
+
+        <div class="places-grid">
+          <article class="place-card">
+            <div class="place-media">
+              <img src="tramvay.jpeg" alt="Red historic Taksim-Tünel tram on İstiklal Caddesi" loading="lazy">
+              <span class="place-tag">AVENUE &amp; LANDMARK</span>
+            </div>
+            <div class="place-body">
+              <h3>İstiklal Caddesi &amp; Nostalgic Tram</h3>
+              <p>The historic pedestrian spine stretching from Taksim to Tünel, lined with 19th-century arcades, bookshops, and the T2 heritage tram.</p>
+
+              <ul class="location-meta">
+                <li><strong>Location:</strong> İstiklal Caddesi, Beyoğlu / İstanbul</li>
+                <li><strong>Coordinates:</strong> 41.0335° N, 28.9778° E</li>
+                <li><strong>Nearest Stop:</strong> Taksim Metro (M2) / Galatasaray Tram Stop (T2)</li>
+              </ul>
+
+              <div class="place-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn moovit-btn">Get Directions on Moovit &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="fotografci.jpeg" alt="Galata Tower rising at the end of a sunlit Beyoğlu street" loading="lazy">
+              <span class="place-tag">HISTORIC TOWER</span>
+            </div>
+            <div class="place-body">
+              <h3>Galata Tower &amp; Serdar-ı Ekrem</h3>
+              <p>A medieval stone tower overlooking the Golden Horn and Bosphorus, surrounded by cobblestone lanes, design boutiques, and artisan stalls.</p>
+
+              <ul class="location-meta">
+                <li><strong>Location:</strong> Bereketzade Mah., Galata Kulesi Sk., Beyoğlu</li>
+                <li><strong>Coordinates:</strong> 41.0256° N, 28.9741° E</li>
+                <li><strong>Nearest Stop:</strong> Şişhane Metro (M2) / Karaköy Tram &amp; Ferry (T1, F2)</li>
+              </ul>
+
+              <div class="place-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn moovit-btn">Get Directions on Moovit &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="kilisedış.jpeg" alt="Red brick Gothic-style church courtyard facade off İstiklal Caddesi" loading="lazy">
+              <span class="place-tag">ARCHITECTURE</span>
+            </div>
+            <div class="place-body">
+              <h3>St. Anthony of Padua Courtyard</h3>
+              <p>A peaceful red-brick neo-Gothic sanctuary tucked behind an archway on İstiklal Caddesi, known for its rose window and stained-glass interior.</p>
+
+              <ul class="location-meta">
+                <li><strong>Location:</strong> Tomtom Mah., İstiklal Cad. No:171, Beyoğlu</li>
+                <li><strong>Coordinates:</strong> 41.0324° N, 28.9770° E</li>
+                <li><strong>Nearest Stop:</strong> Odakule / Galatasaray Stop (T2) or Şişhane (M2)</li>
+              </ul>
+
+              <div class="place-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn moovit-btn">Get Directions on Moovit &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-media">
+              <img src="sinegog.jpeg" alt="Historic arched stone facade and dome in Şişhane, Beyoğlu" loading="lazy">
+              <span class="place-tag">HERITAGE QUARTER</span>
+            </div>
+            <div class="place-body">
+              <h3>Şişhane &amp; Historic Stone Domes</h3>
+              <p>Where steep residential alleys meet layered 19th-century stonework, arched domes, and quiet neighborhood workshops above Karaköy.</p>
+
+              <ul class="location-meta">
+                <li><strong>Location:</strong> Bereketzade &amp; Şahkulu Mah., Şişhane / Beyoğlu</li>
+                <li><strong>Coordinates:</strong> 41.0281° N, 28.9729° E</li>
+                <li><strong>Nearest Stop:</strong> Şişhane-Zemin Metro Station (M2) / Tünel (F2)</li>
+              </ul>
+
+              <div class="place-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn moovit-btn">Get Directions on Moovit &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="routes" class="explore-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Curated Walking Routes</h2>
+            <p class="section-sub">Step-by-step itineraries connecting Beyoğlu’s landmarks, with start/end transit links on Moovit.</p>
+          </div>
+
+          <div class="route-filters" role="group" aria-label="Filter walking routes">
+            <button type="button" class="filter-btn active" data-route-filter="all">All Routes</button>
+            <button type="button" class="filter-btn" data-route-filter="morning">Morning (1h)</button>
+            <button type="button" class="filter-btn" data-route-filter="architecture">Architecture</button>
+            <button type="button" class="filter-btn" data-route-filter="photo">Photo Walk</button>
+          </div>
+        </div>
+
+        <div class="routes-list" id="routes-container">
+          <article class="route-card" data-route-cat="morning">
+            <div class="route-media">
+              <img src="tramvaydede.jpeg" alt="Passenger inside the wooden window frame of the nostalgic red tram" loading="lazy">
+              <span class="route-badge">ROUTE 01 &middot; 1.6 KM &middot; 60 MINS</span>
+            </div>
+
+            <div class="route-body">
+              <div class="route-meta">
+                <span><strong>Start:</strong> Taksim Square (M2 Metro)</span>
+                <span>&bull;</span>
+                <span><strong>End:</strong> Tünel Square (F2 Funicular)</span>
+              </div>
+              <h3>The Iron Rail &amp; Morning Bakeries</h3>
+              <p>Follow the nostalgic red tram line before midday crowds arrive. Duck into narrow side alleys where warm simit ovens open at dawn and shopkeepers sweep the cobblestones.</p>
+
+              <ol class="stop-list">
+                <li><strong>Stop 01 — Taksim Entry (41.0369° N, 28.9850° E):</strong> Board or walk beside the T2 red tram along stone arcades.</li>
+                <li><strong>Stop 02 — Galatasaray Side Lanes (41.0329° N, 28.9776° E):</strong> Historic passages, bookshops, and morning tea on low stools.</li>
+                <li><strong>Stop 03 — Tünel Square (41.0282° N, 28.9737° E):</strong> End at the historic 1875 funicular station connecting down to Karaköy.</li>
+              </ol>
+
+              <div class="route-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn">Start Point on Moovit &nearr;</a>
+                <button type="button" class="btn alt save-route-btn" data-title="The Iron Rail & Morning Bakeries">Save Route</button>
+                <span class="hand-note">Best before 09:30 AM.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="route-card" data-route-cat="architecture">
+            <div class="route-media">
+              <img src="kiliseiç.jpeg" alt="Vaulted stained-glass interior of a historic Beyoğlu church" loading="lazy">
+              <span class="route-badge">ROUTE 02 &middot; 1.4 KM &middot; 90 MINS</span>
+            </div>
+
+            <div class="route-body">
+              <div class="route-meta">
+                <span><strong>Start:</strong> Odakule / Galatasaray</span>
+                <span>&bull;</span>
+                <span><strong>End:</strong> Şişhane &amp; Bankalar Caddesi</span>
+              </div>
+              <h3>Hidden Courtyards &amp; Stone Domes</h3>
+              <p>An architectural route stepping behind heavy wooden doors and residential alleys to uncover neo-Gothic brick courtyards, cobalt stained glass, and 19th-century stone facades.</p>
+
+              <ol class="stop-list">
+                <li><strong>Stop 01 — St. Anthony Courtyard (41.0324° N, 28.9770° E):</strong> Red-brick courtyard and vaulted stained-glass hall off İstiklal.</li>
+                <li><strong>Stop 02 — Şişhane Synagogue Alleys (41.0281° N, 28.9729° E):</strong> Arched stone windows and weathered domes between narrow blocks.</li>
+                <li><strong>Stop 03 — Kamondo Steps (41.0239° N, 28.9738° E):</strong> Curved neo-Baroque stone stairway descending toward Karaköy.</li>
+              </ol>
+
+              <div class="route-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn">End Point on Moovit &nearr;</a>
+                <button type="button" class="btn alt save-route-btn" data-title="Hidden Courtyards & Stone Domes">Save Route</button>
+                <span class="hand-note">Look up between the buildings.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="route-card" data-route-cat="photo">
+            <div class="route-media">
+              <img src="kedi.jpeg" alt="Beyoğlu street cat sunbathing beside a dark wooden doorway" loading="lazy">
+              <span class="route-badge">ROUTE 03 &middot; 1.2 KM &middot; 75 MINS</span>
+            </div>
+
+            <div class="route-body">
+              <div class="route-meta">
+                <span><strong>Start:</strong> Serdar-ı Ekrem Sk.</span>
+                <span>&bull;</span>
+                <span><strong>End:</strong> Karaköy Ferry Pier (Vapur)</span>
+              </div>
+              <h3>Golden Hour Down to the Shore</h3>
+              <p>Designed for cameras and slow wandering. Wind down pastel-painted lanes from Galata Tower toward the Bosphorus breeze, pausing at artisan stalls and sunlit doorways.</p>
+
+              <ol class="stop-list">
+                <li><strong>Stop 01 — Serdar-ı Ekrem Cobblestones (41.0265° N, 28.9746° E):</strong> Handmade craft stalls, boutique windows, and doorway cats.</li>
+                <li><strong>Stop 02 — Galata Square (41.0256° N, 28.9741° E):</strong> Rusticated stone masonry bathed in warm afternoon light.</li>
+                <li><strong>Stop 03 — Karaköy Pier (41.0219° N, 28.9752° E):</strong> Catch a Bosphorus ferry across to Kadıköy or Üsküdar at sunset.</li>
+              </ol>
+
+              <div class="route-actions">
+                <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn">Karaköy Pier on Moovit &nearr;</a>
+                <button type="button" class="btn alt save-route-btn" data-title="Golden Hour Down to the Shore">Save Route</button>
+                <span class="hand-note">Finish with a sunset ferry ride.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="transit-guide" class="transit-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Getting Around via Moovit</h2>
+            <p class="section-sub">Direct public transit lines serving Beyoğlu, Galata, and Karaköy—check live arrival times on Moovit before you head out.</p>
+          </div>
+          <a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer" class="btn">Open Moovit Planner &nearr;</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="transit-table">
+            <thead>
+              <tr>
+                <th>Line / Mode</th>
+                <th>Route</th>
+                <th>Best For</th>
+                <th>Moovit Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>M2 Metro</strong></td>
+                <td>Yenikapı &harr; Şişhane &harr; Taksim &harr; Hacıosman</td>
+                <td>Fastest access to Taksim Square &amp; Galata (Şişhane exit)</td>
+                <td><a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer">View on Moovit &nearr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>T2 Nostalgic Tram</strong></td>
+                <td>Taksim &harr; Galatasaray &harr; Tünel</td>
+                <td>Scenic ride along the full length of İstiklal Caddesi</td>
+                <td><a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer">View on Moovit &nearr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>F2 Funicular (Tünel)</strong></td>
+                <td>Karaköy &harr; Beyoğlu (Tünel Square)</td>
+                <td>Skipping the steep hill between Karaköy shore and İstiklal</td>
+                <td><a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer">View on Moovit &nearr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>T1 Kabataş–Bağcılar Tram</strong></td>
+                <td>Sultanahmet &harr; Eminönü &harr; Karaköy &harr; Kabataş</td>
+                <td>Connecting the Historic Peninsula directly to Karaköy &amp; Galata</td>
+                <td><a href="https://moovitapp.com/" target="_blank" rel="noopener noreferrer">View on Moovit &nearr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-next" aria-label="Next section">
+      <div class="container page-next-inner">
+        <a href="sounds.html" class="back-link">&larr; Previous: City Sounds</a>
+        <a href="index.html" class="next-link">Back to Cover: Home &rarr;</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">ROAM</a>
+        <p class="footer-tagline">Every city has a story. Discover the streets. Feel the culture. Explore the city.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="districts.html">Districts</a>
+        <a href="streetfood.html">Street Food</a>
+        <a href="culture.html">Art &amp; Culture</a>
+        <a href="event.html">Events</a>
+        <a href="sounds.html">City Sounds</a>
+        <a href="explore.html">Explore</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 ROAM Magazine. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var filterBtns = document.querySelectorAll('[data-route-filter]');
+      var routeCards = document.querySelectorAll('.route-card');
+      var saveBtns = document.querySelectorAll('.save-route-btn');
+      var savedCountEl = document.getElementById('saved-count');
+      var menuToggle = document.querySelector('.menu-toggle');
+      var primaryNav = document.getElementById('primary-nav');
+      var savedRoutes = [];
+
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.dataset.routeFilter;
+
+          filterBtns.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+
+          routeCards.forEach(function (card) {
+            card.hidden = !(target === 'all' || card.dataset.routeCat === target);
+          });
+        });
+      });
+
+      saveBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var title = btn.dataset.title;
+          var index = savedRoutes.indexOf(title);
+
+          if (index === -1) {
+            savedRoutes.push(title);
+            btn.textContent = 'Saved ✓';
+            btn.classList.remove('alt');
+          } else {
+            savedRoutes.splice(index, 1);
+            btn.textContent = 'Save Route';
+            btn.classList.add('alt');
+          }
+
+          if (savedCountEl) {
+            savedCountEl.textContent = savedRoutes.length;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

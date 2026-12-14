@@ -1,4 +1,3 @@
-# roam
 # ROAM | Digital City Magazine
 
 > **Every city has a story.**
@@ -166,3 +165,9 @@ Direct commits to the `main` branch should be avoided.
 ROAM aims to grow into a digital archive of cities across Türkiye.
 
 By introducing destinations through their neighborhoods, local culture, food, music, and stories, the platform seeks to offer a more authentic and immersive way of discovering places.
+
+The long-term vision is to transform city exploration into an editorial experience — where every street has a story worth discovering.
+
+---
+
+**ROAM — Every city has a story.**
